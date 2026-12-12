@@ -230,26 +230,29 @@ story.append(Paragraph("<b>2.7 Pengujian Bersih (pull & run)</b>", styles['H3c']
 story.append(Paragraph(
  "Image diuji dari repositori publik pada lingkungan container baru: <font name='Courier'>docker pull alvianita/portofolio-alvianita:latest</font> dilanjutkan "
  "<font name='Courier'>docker run -d --name portfolio-clean -p 8081:80 alvianita/portofolio-alvianita:latest</font>. "
- "Hasil: halaman utama merespons <b>HTTP 200</b> dan pengiriman form kontak merespons <b>HTTP 200</b> dengan pesan <i>“Pesan berhasil dikirim.”</i> tanpa konfigurasi tambahan, "
+ "Hasil: halaman utama merespons <b>HTTP 200</b> dan pengiriman form kontak merespons <b>HTTP 200</b> dengan pesan <i>\"Pesan berhasil dikirim.\"</i> tanpa konfigurasi tambahan, "
  "membuktikan image berjalan <i>zero-config</i> (MariaDB otomatis aktif dan skema sudah tertanam).", styles['J']))
 
-story.append(Paragraph("<b>2.8 Hasil (Screenshot)</b>", styles['H3c']))
+hasil_block = [Paragraph("<b>2.8 Hasil (Screenshot)</b>", styles['H3c'])]
 img_path = r"D:\dokument v\semester 5\tugas akhir jee\screenshot-portofolio.png"
 if os.path.exists(img_path):
-    story.append(Image(img_path, width=16*cm, height=11.1*cm))
-    story.append(Paragraph("Gambar 1. Tampilan portofolio berjalan di dalam container Docker (http://localhost:8080).", styles['Cap']))
+    hasil_block.append(Image(img_path, width=14*cm, height=9.72*cm))
+    hasil_block.append(Paragraph("Gambar 1. Tampilan portofolio berjalan di dalam container Docker (http://localhost:8080).", styles['Cap']))
+story.append(KeepTogether(hasil_block))
 
 img_proj = r"D:\dokument v\semester 5\tugas akhir jee\screenshot-projects.png"
 if os.path.exists(img_proj):
-    story.append(Image(img_proj, width=14*cm, height=14.7*cm))
-    story.append(Paragraph("Gambar 2. Bagian “Proyek Terpilih” setelah perbaikan layout (grid dua baris penuh tanpa ruang kosong).", styles['Cap']))
+    proj_block = [Image(img_proj, width=12*cm, height=12.63*cm)]
+    proj_block.append(Paragraph("Gambar 2. Bagian \"Proyek Terpilih\" setelah perbaikan layout (grid dua baris penuh tanpa ruang kosong).", styles['Cap']))
+    story.append(KeepTogether(proj_block))
 
 # DB evidence screenshot
 img_db = r"D:\dokument v\semester 5\tugas akhir jee\screenshot-database.png"
 if os.path.exists(img_db):
-    story.append(Paragraph("<b>Bukti data kontak masuk ke database (hasil query):</b>", styles['H3c']))
-    story.append(Image(img_db, width=16*cm, height=4.05*cm))
-    story.append(Paragraph("Gambar 3. Hasil query <font name='Courier'>SELECT</font> pada tabel <font name='Courier'>contacts</font> di MariaDB dalam container menunjukkan data dari form kontak tersimpan.", styles['Cap']))
+    db_block = [Paragraph("<b>Bukti data kontak masuk ke database (hasil query):</b>", styles['H3c'])]
+    db_block.append(Image(img_db, width=15*cm, height=3.8*cm))
+    db_block.append(Paragraph("Gambar 3. Hasil query <font name='Courier'>SELECT</font> pada tabel <font name='Courier'>contacts</font> di MariaDB dalam container menunjukkan data dari form kontak tersimpan.", styles['Cap']))
+    story.append(KeepTogether(db_block))
 
 # 3. Instruksi
 story.append(Paragraph("3. Instruksi Instalasi (Zero-Config)", styles['H2c']))
