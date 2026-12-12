@@ -1,0 +1,16 @@
+{
+  "name": "Portfolio UAS Cloud Computing",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Portfolio",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    }
+  },
+  "postStartCommand": "docker start portfolio-web 2>/dev/null || docker run -d --name portfolio-web -p 8080:80 alvianita/portofolio-alvianita:latest"
+}
